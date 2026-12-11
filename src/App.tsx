@@ -600,9 +600,25 @@ export default function App() {
 
             {/* Copyright & Social Links */}
             <div className="flex flex-col items-start justify-between gap-4 border-t border-slate-800/60 pt-4 text-sm text-slate-400 sm:flex-row sm:items-center">
-              <p className="text-xs sm:text-sm text-slate-300">
-                © 2026 Null Trace by Abdul Hanan Explorist. All rights reserved.
-              </p>
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-slate-300">
+                <span>
+                  © 2026 Null Trace by Abdul Hanan Explorist. All rights reserved.
+                </span>
+                <span aria-hidden="true" className="text-slate-600">
+                  ·
+                </span>
+                <span>
+                  Built by{' '}
+                  <a
+                    href="https://abdulhananexplorist.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    className="font-medium text-sky-400 underline decoration-sky-400/40 underline-offset-4 transition-colors duration-150 hover:text-sky-300 hover:decoration-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-sm"
+                  >
+                    Abdul Hanan Explorist
+                  </a>
+                </span>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <a
