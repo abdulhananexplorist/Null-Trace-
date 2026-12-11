@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nulltrace-explorist.vercel.app/sitemap.xml

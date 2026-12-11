@@ -35,12 +35,25 @@ self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
 
+  if (
+    requestUrl.pathname.endsWith('/sitemap.xml') ||
+    requestUrl.pathname.endsWith('/robots.txt') ||
+    /\/google[a-z0-9]+\.html$/i.test(requestUrl.pathname)
+  ) {
+    return;
+  }
+
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const cloned = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', cloned));
+          if (
+            response.ok &&
+            (requestUrl.pathname === '/' || requestUrl.pathname.endsWith('/index.html'))
+          ) {
+            const cloned = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', cloned));
+          }
           return response;
         })
         .catch(() => caches.match('./index.html'))
